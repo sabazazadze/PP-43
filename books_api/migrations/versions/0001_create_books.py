@@ -1,0 +1,26 @@
+"""create books table
+
+Revision ID: 0001
+Revises:
+"""
+from alembic import op
+import sqlalchemy as sa
+
+revision = "0001"
+down_revision = None
+branch_labels = None
+depends_on = None
+
+
+def upgrade():
+    op.create_table(
+        "books",
+        sa.Column("id", sa.Integer(), primary_key=True),
+        sa.Column("title", sa.String(200), nullable=False),
+        sa.Column("author", sa.String(100), nullable=False),
+        sa.Column("year", sa.Integer(), nullable=False),
+    )
+
+
+def downgrade():
+    op.drop_table("books")
